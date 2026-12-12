@@ -1,7 +1,9 @@
 import { DefaultTheme, NavigationContainer, type Theme } from '@react-navigation/native';
+import { useEffect } from 'react';
 
-import { selectIsSignedIn } from '../features/auth/authSlice';
-import { useAppSelector } from '../store/hooks';
+import { LoadingView } from '../components/LoadingView';
+import { restoreSession, selectAuthStatus } from '../features/auth/authSlice';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { colors } from '../theme';
 import { AuthNavigator } from './AuthNavigator';
 import { MainTabs } from './MainTabs';
@@ -22,11 +24,21 @@ const navigationTheme: Theme = {
 // Because the two flows are separate, the back button can never take a
 // signed-in user back to the login screen (or the other way round).
 export function RootNavigator() {
-  const isSignedIn = useAppSelector(selectIsSignedIn);
+  const dispatch = useAppDispatch();
+  const status = useAppSelector(selectAuthStatus);
+
+  // On launch, check for a saved token so the user stays signed in.
+  useEffect(() => {
+    dispatch(restoreSession());
+  }, [dispatch]);
+
+  if (status === 'restoring') {
+    return <LoadingView message="Starting Orbit…" />;
+  }
 
   return (
     <NavigationContainer theme={navigationTheme}>
-      {isSignedIn ? <MainTabs /> : <AuthNavigator />}
+      {status === 'signedIn' ? <MainTabs /> : <AuthNavigator />}
     </NavigationContainer>
   );
 }

@@ -4,7 +4,8 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 // Screens shown before the user signs in.
 export type AuthStackParamList = {
-  Login: undefined;
+  // After registering, Login receives the new username to show a success message.
+  Login: { registeredUsername?: string } | undefined;
   Register: undefined;
 };
 
