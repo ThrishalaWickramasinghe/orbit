@@ -1,6 +1,6 @@
-# Orbit
+# ORBIT
 
-Orbit is a space news discovery app built with React Native (Expo) and TypeScript for **IN3210 Mobile Applications Development, Assignment 2**.
+ORBIT is a space news discovery app built with React Native (Expo) and TypeScript for **IN3210 Mobile Applications Development, Assignment 2**.
 Users sign in, scroll through the latest spaceflight news, open an article's details and save favourites.
 
 | | |

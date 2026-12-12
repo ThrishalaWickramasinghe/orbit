@@ -33,7 +33,7 @@ export function RootNavigator() {
   }, [dispatch]);
 
   if (status === 'restoring') {
-    return <LoadingView message="Starting Orbit…" />;
+    return <LoadingView message="Starting ORBIT…" />;
   }
 
   return (

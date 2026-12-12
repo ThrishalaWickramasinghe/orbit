@@ -36,7 +36,7 @@ export function LoginScreen({ navigation, route }: AuthScreenProps<'Login'>) {
 
   return (
     <AuthLayout
-      title="Welcome to Orbit"
+      title="Welcome to ORBIT"
       subtitle="Sign in to explore the latest space news"
       edges={['top', 'bottom']}
     >

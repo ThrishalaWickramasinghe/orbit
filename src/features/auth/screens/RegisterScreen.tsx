@@ -41,7 +41,7 @@ export function RegisterScreen({ navigation }: AuthScreenProps<'Register'>) {
   });
 
   return (
-    <AuthLayout title="Join Orbit" subtitle="Create an account to save your favourite stories">
+    <AuthLayout title="Join ORBIT" subtitle="Create an account to save your favourite stories">
       {errors.root?.message ? <Banner type="error" message={errors.root.message} /> : null}
 
       <FormTextField

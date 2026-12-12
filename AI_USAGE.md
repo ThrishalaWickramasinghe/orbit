@@ -1,6 +1,6 @@
 # AI Usage
 
-This file records how AI tools were used while building Orbit, as required by the assignment.
+This file records how AI tools were used while building ORBIT, as required by the assignment.
 
 ## Tools used
 

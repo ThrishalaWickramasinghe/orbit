@@ -13,7 +13,7 @@ export function HomeNavigator() {
       <Stack.Screen
         name="Articles"
         component={ArticlesScreen}
-        options={{ title: 'Orbit', headerRight: () => <HeaderGreeting /> }}
+        options={{ title: 'ORBIT', headerRight: () => <HeaderGreeting /> }}
       />
       <Stack.Screen
         name="ArticleDetails"
