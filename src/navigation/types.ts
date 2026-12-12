@@ -1,4 +1,6 @@
-import type { NavigatorScreenParams } from '@react-navigation/native';
+import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
+import type { CompositeScreenProps, NavigatorScreenParams } from '@react-navigation/native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 // Screens shown before the user signs in.
 export type AuthStackParamList = {
@@ -19,3 +21,21 @@ export type MainTabParamList = {
   Favourites: undefined;
   Profile: undefined;
 };
+
+// Props types for each screen, so `navigation` and `route.params` are typed.
+export type AuthScreenProps<T extends keyof AuthStackParamList> = NativeStackScreenProps<
+  AuthStackParamList,
+  T
+>;
+
+export type MainTabScreenProps<T extends keyof MainTabParamList> = BottomTabScreenProps<
+  MainTabParamList,
+  T
+>;
+
+// Home stack screens can also navigate to other tabs, so their navigation
+// prop combines the stack and the tab navigator.
+export type HomeStackScreenProps<T extends keyof HomeStackParamList> = CompositeScreenProps<
+  NativeStackScreenProps<HomeStackParamList, T>,
+  BottomTabScreenProps<MainTabParamList>
+>;
