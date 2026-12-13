@@ -187,6 +187,27 @@ The auth token is secret, so I store it in SecureStore, which uses the phone's e
 
 The list loads pages by offset (0, 10, 20, ...). When a new article is published while I'm scrolling, every article shifts down one place, so the next page can start with an article I've already seen. To fix this, `uniqueById` removes any article whose `id` is already in the list.
 
+## Other design choices
+
+These explain how the code is set up. They aren't part of the Key decisions above.
+
+### Code grouped by feature
+
+Each feature (`auth`, `articles`, `favourites`, `settings`, `profile`) has its own folder under `src/features/`, holding its screens, Redux slice or API, components and tests. To change how favourites work, everything is in `src/features/favourites/`. Code shared by several features (buttons, text fields, theme, helpers) sits in `src/components/`, `src/theme/` and `src/utils/`.
+
+### Expo instead of the React Native CLI
+
+The React Native CLI needs the Android SDK and a supported Java version to build the app. The development PC has neither (Java 25 is too new for React Native's build tools). With Expo, the app runs on a real phone through **Expo Go** by scanning a QR code, with no native build. All the libraries used (SecureStore, AsyncStorage, vector icons) work in Expo Go.
+
+### The Details screen gets only the article `id`
+
+The route is typed as `ArticleDetails: { id: number }`, and the screen loads the article itself with `useGetArticleByIdQuery(id)`. This means:
+
+- the screen gets the article from the API (through RTK Query's cache), instead of relying on a copy passed along from the list;
+- the navigation params stay small and simple to type;
+- the same screen works when opened from Home or from Favourites, because both only need the `id`;
+- loading, error ("Article not found" / Retry) and success states are handled in one place.
+
 ## AI usage
 
 See [AI_USAGE.md](AI_USAGE.md).
