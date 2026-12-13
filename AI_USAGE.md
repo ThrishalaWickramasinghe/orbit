@@ -33,14 +33,34 @@ These came up while the AI was writing and checking the code (it ran lint, type 
 
 ## Cases where I corrected or changed the AI's output
 
-_todo (required, at least one): describe what the AI suggested, what was wrong or didn't fit, what you changed, and why._
+### 1. Two different app icons
 
-### Example format
+**What the AI produced:** When it added dark mode, the AI drew a new ORBIT planet logo for the Login and Register screens. But it left Expo's template placeholders as the real app icon, Android icon and favicon (a blue "A" and a grey grid).
 
-**What the AI produced:** ...
-**What I changed:** ...
-**Why:** ...
+**What I changed:** I noticed that the logo on the login page and the app's icon were two different icons, and asked for one icon everywhere. Now the app icon, Android adaptive icon, favicon and the in-app logo all use the same ORBIT planet artwork (`assets/logo.png`).
+
+**Why:** An app with two different logos looks unfinished. The icon on the phone should match what the user sees when the app opens.
+
+### 2. README screenshots and summary table
+
+**What the AI produced:** The first README screenshots were in light mode. After dark mode became the default, they no longer matched how the app looks when it opens. The summary table at the top also had an empty first row and didn't show my index number.
+
+**What I changed:** I asked for all screenshots to be retaken in dark mode, a Profile screenshot showing the Dark mode switch, dark mode in its own "Bonus" section with light-mode screenshots to compare, and my index number (234227N) in the table.
+
+**Why:** The README should show the app as it really looks, and the marker should be able to see the bonus feature and my index straight away.
+
+### 3. App name
+
+**What the AI produced:** The project was set up with the name "Orbit".
+
+**What I changed:** I asked for it to be renamed to "ORBIT": the app name, the Login and Register titles, the Home header, the start-up message and the README.
+
+**Why:** I wanted the app's name written in capitals everywhere it appears.
 
 ## How I checked the work
 
-_todo: e.g. ran the app on my phone, ran lint/typecheck/tests, read through every file and can explain it in the demo video._
+- **Login:** I tested the login myself with the DummyJSON demo account before moving on to the next feature.
+- **On my phone:** I tried the app on my phone with Expo Go. At first the phone couldn't connect to the computer, which is a network problem; `npx expo start --tunnel` is the fix for it.
+- **README on GitHub:** I read the README on GitHub after pushing. That is how I found the two different icons and the missing index number.
+- **Automatic checks:** ESLint, the TypeScript type check and the Jest tests were run after every feature. All 37 tests pass.
+- **Key decisions:** the reasons in the README's Key decisions section are my own. I gave them, and the AI only polished the wording.
