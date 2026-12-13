@@ -25,11 +25,17 @@ Users sign in, scroll through the latest spaceflight news, open an article's det
 
 ## Screenshots
 
-| Login | Home | Details | Favourites | Infinite scroll |
-|---|---|---|---|---|
-| _todo_ | _todo_ | _todo_ | _todo_ | _todo_ |
+| Login | Home | Details |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/login.jpg" alt="Login screen" width="230"> | <img src="docs/screenshots/home.jpg" alt="Home screen with article cards" width="230"> | <img src="docs/screenshots/details.jpg" alt="Article details screen" width="230"> |
+| Validated login form (DummyJSON) | Article cards; "Hi, Emily" in the header; pink heart = saved | Loaded by id; heart shows it's a favourite |
 
-Put the images in `docs/screenshots/` and link them here, e.g. `![Login](docs/screenshots/login.png)`.
+| Favourites | Infinite scroll (twist) |
+|:---:|:---:|
+| <img src="docs/screenshots/favourites.jpg" alt="Favourites tab" width="230"> | <img src="docs/screenshots/infinite-scroll.jpg" alt="Loading more articles footer" width="230"> |
+| Saved articles, kept after restart | "Loading more articles…" while the next page loads |
+
+_Screenshots were taken from the app running at phone size (375 × 812) in a browser preview._
 
 ## Getting started
 

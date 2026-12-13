@@ -18,6 +18,7 @@ This file records how AI tools were used while building ORBIT, as required by th
 | Details & favourites | Writing the details screen, favourites slice, AsyncStorage persistence (listener middleware) and favourite button |
 | Testing | Writing the Jest tests, and fixing the Jest/TypeScript setup |
 | Documentation | Drafting the factual README sections (structure, architecture, twist, testing) |
+| Screenshots | Running the app in a browser preview at phone size and capturing the README screenshots |
 
 ## Problems found while building
 
@@ -27,6 +28,7 @@ These came up while the AI was writing and checking the code (it ran lint, type 
 - **Jest couldn't read `immer`, Redux Toolkit and `react-redux`** (they ship modern ES modules). Fixed by adding them to `transformIgnorePatterns`.
 - **A test left a timer running after it finished.** Redux Toolkit batches updates with `requestAnimationFrame`, which React Native's Jest setup fakes with a timer. Fixed by using `autoBatch: { type: 'tick' }` in the test stores.
 - **The favourite heart was first placed inside the card's tap area**, which would merge the two buttons for screen readers. It was moved next to the card's Pressable instead.
+- **On the Details screen, a saved article's button looked the same as "Read full article"** and said "Saved to favourites", which didn't say what tapping it does. It now says "Remove from favourites", and the pink heart from the cards also shows on the Details image.
 
 ## Cases where I corrected or changed the AI's output
 
