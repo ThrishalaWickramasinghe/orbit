@@ -56,9 +56,3 @@ export const palettes: Record<ThemeMode, ThemeColors> = {
   dark: darkColors,
 };
 
-// Fixed brand colours for the ORBIT logo, the same in both themes.
-export const brandColors = {
-  space: '#1B2470',
-  planet: '#F5F6FA',
-  ring: '#F5A623',
-} as const;
