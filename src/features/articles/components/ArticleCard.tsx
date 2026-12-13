@@ -1,8 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { memo, useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 
-import { colors, radius, spacing, typography } from '../../../theme';
+import { makeStyles, radius, spacing, typography, useTheme } from '../../../theme';
 import { formatDate } from '../../../utils/formatDate';
 import { FavouriteButton } from '../../favourites/components/FavouriteButton';
 import type { Article } from '../types';
@@ -16,6 +16,8 @@ type Props = {
 // with a favourite (heart) button on the image.
 // memo() stops cards re-rendering when other items are added to the list.
 export const ArticleCard = memo(function ArticleCard({ article, onPress }: Props) {
+  const { colors } = useTheme();
+  const styles = useStyles();
   const [imageFailed, setImageFailed] = useState(false);
   const showImage = Boolean(article.image_url) && !imageFailed;
   const date = formatDate(article.published_at);
@@ -68,7 +70,7 @@ export const ArticleCard = memo(function ArticleCard({ article, onPress }: Props
   );
 });
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   card: {
     backgroundColor: colors.surface,
     borderRadius: radius.md,
@@ -120,4 +122,4 @@ const styles = StyleSheet.create({
     ...typography.body,
     color: colors.textMuted,
   },
-});
+}));

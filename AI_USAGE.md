@@ -17,6 +17,7 @@ This file records how AI tools were used while building ORBIT, as required by th
 | Articles & twist | Writing the RTK Query infinite query, article cards, loading/error/empty states, infinite scroll footer, pull-to-refresh and duplicate removal |
 | Details & favourites | Writing the details screen, favourites slice, AsyncStorage persistence (listener middleware) and favourite button |
 | Testing | Writing the Jest tests, and fixing the Jest/TypeScript setup |
+| Dark mode & UI | Adding light/dark palettes, the saved theme setting and Profile switch, the ORBIT logo, and moving every screen to theme colours |
 | Documentation | Drafting the factual README sections (structure, architecture, twist, testing) |
 | Screenshots | Running the app in a browser preview at phone size and capturing the README screenshots |
 

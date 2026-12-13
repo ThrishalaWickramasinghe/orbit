@@ -1,8 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
-import { colors, MIN_TOUCH_TARGET, radius, spacing, typography } from '../theme';
+import { makeStyles, MIN_TOUCH_TARGET, radius, spacing, typography, useTheme } from '../theme';
 
 type Variant = 'primary' | 'secondary';
 
@@ -23,6 +23,8 @@ export function Button({
   loading = false,
   disabled = false,
 }: Props) {
+  const { colors } = useTheme();
+  const styles = useStyles();
   const isPrimary = variant === 'primary';
   const contentColor = isPrimary ? colors.textOnPrimary : colors.primary;
   const isDisabled = disabled || loading;
@@ -52,7 +54,7 @@ export function Button({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   base: {
     minHeight: MIN_TOUCH_TARGET,
     paddingHorizontal: spacing.xl,
@@ -83,4 +85,4 @@ const styles = StyleSheet.create({
   label: {
     ...typography.button,
   },
-});
+}));

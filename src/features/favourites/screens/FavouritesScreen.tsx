@@ -1,15 +1,16 @@
 import { useCallback } from 'react';
-import { FlatList, StyleSheet } from 'react-native';
+import { FlatList } from 'react-native';
 
 import { StateView } from '../../../components/StateView';
 import type { MainTabScreenProps } from '../../../navigation/types';
 import { useAppSelector } from '../../../store/hooks';
-import { colors, spacing } from '../../../theme';
+import { makeStyles, spacing } from '../../../theme';
 import { ArticleCard } from '../../articles/components/ArticleCard';
 import type { Article } from '../../articles/types';
 import { selectFavourites } from '../favouritesSlice';
 
 export function FavouritesScreen({ navigation }: MainTabScreenProps<'Favourites'>) {
+  const styles = useStyles();
   const favourites = useAppSelector(selectFavourites);
 
   // Details lives in the Home stack, so open it through the Home tab.
@@ -41,7 +42,7 @@ export function FavouritesScreen({ navigation }: MainTabScreenProps<'Favourites'
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   list: {
     backgroundColor: colors.background,
   },
@@ -53,4 +54,4 @@ const styles = StyleSheet.create({
     maxWidth: 720,
     alignSelf: 'center',
   },
-});
+}));

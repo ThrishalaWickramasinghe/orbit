@@ -4,7 +4,7 @@ import type { ComponentProps } from 'react';
 
 import { FavouritesScreen } from '../features/favourites/screens/FavouritesScreen';
 import { ProfileScreen } from '../features/profile/screens/ProfileScreen';
-import { colors } from '../theme';
+import { useTheme } from '../theme';
 import { HomeNavigator } from './HomeNavigator';
 import type { MainTabParamList } from './types';
 
@@ -19,6 +19,7 @@ const TAB_ICONS: Record<keyof MainTabParamList, IconName> = {
 };
 
 export function MainTabs() {
+  const { colors } = useTheme();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({

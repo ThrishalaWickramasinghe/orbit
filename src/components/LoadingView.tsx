@@ -1,6 +1,6 @@
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Text, View } from 'react-native';
 
-import { colors, spacing, typography } from '../theme';
+import { makeStyles, spacing, typography, useTheme } from '../theme';
 
 type Props = {
   message?: string;
@@ -8,6 +8,8 @@ type Props = {
 
 // Full-screen spinner for loading states.
 export function LoadingView({ message }: Props) {
+  const { colors } = useTheme();
+  const styles = useStyles();
   return (
     <View style={styles.container} accessibilityRole="progressbar" accessibilityLabel={message}>
       <ActivityIndicator size="large" color={colors.primary} />
@@ -16,7 +18,7 @@ export function LoadingView({ message }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   container: {
     flex: 1,
     alignItems: 'center',
@@ -29,4 +31,4 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
     marginTop: spacing.md,
   },
-});
+}));

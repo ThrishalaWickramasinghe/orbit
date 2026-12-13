@@ -1,8 +1,8 @@
 import { Feather } from '@expo/vector-icons';
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable } from 'react-native';
 
 import { useAppDispatch, useAppSelector } from '../../../store/hooks';
-import { colors, MIN_TOUCH_TARGET } from '../../../theme';
+import { makeStyles, MIN_TOUCH_TARGET, useTheme } from '../../../theme';
 import type { Article } from '../../articles/types';
 import { selectIsFavourite, toggleFavourite } from '../favouritesSlice';
 
@@ -13,6 +13,8 @@ type Props = {
 // Round heart button that adds/removes an article from favourites.
 // Feather has no filled heart, so "saved" is shown with a filled pink circle.
 export function FavouriteButton({ article }: Props) {
+  const { colors } = useTheme();
+  const styles = useStyles();
   const dispatch = useAppDispatch();
   const isFavourite = useAppSelector((state) => selectIsFavourite(state, article.id));
 
@@ -32,13 +34,13 @@ export function FavouriteButton({ article }: Props) {
       <Feather
         name="heart"
         size={20}
-        color={isFavourite ? colors.textOnPrimary : colors.favourite}
+        color={isFavourite ? colors.onFavourite : colors.favourite}
       />
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   button: {
     width: MIN_TOUCH_TARGET,
     height: MIN_TOUCH_TARGET,
@@ -61,4 +63,4 @@ const styles = StyleSheet.create({
   pressed: {
     transform: [{ scale: 0.92 }],
   },
-});
+}));

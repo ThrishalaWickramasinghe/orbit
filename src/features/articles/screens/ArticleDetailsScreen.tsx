@@ -1,6 +1,6 @@
 import { Feather } from '@expo/vector-icons';
 import { useState } from 'react';
-import { Image, Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Linking, ScrollView, Text, View } from 'react-native';
 
 import { Banner } from '../../../components/Banner';
 import { Button } from '../../../components/Button';
@@ -8,7 +8,7 @@ import { LoadingView } from '../../../components/LoadingView';
 import { StateView } from '../../../components/StateView';
 import type { HomeStackScreenProps } from '../../../navigation/types';
 import { useAppDispatch, useAppSelector } from '../../../store/hooks';
-import { colors, radius, spacing, typography } from '../../../theme';
+import { makeStyles, radius, spacing, typography, useTheme } from '../../../theme';
 import { formatDate } from '../../../utils/formatDate';
 import { getErrorMessage } from '../../../utils/getErrorMessage';
 import { FavouriteButton } from '../../favourites/components/FavouriteButton';
@@ -17,6 +17,8 @@ import { useGetArticleByIdQuery } from '../articlesApi';
 
 // Receives only the article id, and loads the article itself.
 export function ArticleDetailsScreen({ route }: HomeStackScreenProps<'ArticleDetails'>) {
+  const { colors } = useTheme();
+  const styles = useStyles();
   const { id } = route.params;
   const dispatch = useAppDispatch();
   const { data: article, error, isLoading, isFetching, refetch } = useGetArticleByIdQuery(id);
@@ -108,7 +110,7 @@ export function ArticleDetailsScreen({ route }: HomeStackScreenProps<'ArticleDet
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   screen: {
     backgroundColor: colors.background,
   },
@@ -162,4 +164,4 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     marginTop: spacing.sm,
   },
-});
+}));

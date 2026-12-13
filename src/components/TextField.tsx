@@ -1,8 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { useState, type ComponentProps } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { Pressable, Text, TextInput, View, type TextInputProps } from 'react-native';
 
-import { colors, MIN_TOUCH_TARGET, radius, spacing, typography } from '../theme';
+import { makeStyles, MIN_TOUCH_TARGET, radius, spacing, typography, useTheme } from '../theme';
 
 export type TextFieldProps = TextInputProps & {
   label: string;
@@ -13,6 +13,8 @@ export type TextFieldProps = TextInputProps & {
 // A labelled text input with an optional icon and error message.
 // Password fields (secureTextEntry) get a show/hide button.
 export function TextField({ label, error, icon, secureTextEntry, ...inputProps }: TextFieldProps) {
+  const { colors, isDark } = useTheme();
+  const styles = useStyles();
   const [isHidden, setIsHidden] = useState(true);
   const isPassword = secureTextEntry === true;
 
@@ -24,6 +26,7 @@ export function TextField({ label, error, icon, secureTextEntry, ...inputProps }
         <TextInput
           style={styles.input}
           placeholderTextColor={colors.textMuted}
+          keyboardAppearance={isDark ? 'dark' : 'light'}
           secureTextEntry={isPassword && isHidden}
           accessibilityLabel={label}
           {...inputProps}
@@ -49,7 +52,7 @@ export function TextField({ label, error, icon, secureTextEntry, ...inputProps }
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   container: {
     gap: spacing.xs,
   },
@@ -67,7 +70,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radius.md,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.background,
   },
   inputRowError: {
     borderColor: colors.error,
@@ -89,4 +92,4 @@ const styles = StyleSheet.create({
     ...typography.caption,
     color: colors.error,
   },
-});
+}));

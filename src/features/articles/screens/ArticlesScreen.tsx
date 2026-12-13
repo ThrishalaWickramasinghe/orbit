@@ -1,12 +1,12 @@
 import { useCallback, useMemo, useState } from 'react';
-import { FlatList, RefreshControl, StyleSheet } from 'react-native';
+import { FlatList, RefreshControl } from 'react-native';
 
 import { Banner } from '../../../components/Banner';
 import { Button } from '../../../components/Button';
 import { LoadingView } from '../../../components/LoadingView';
 import { StateView } from '../../../components/StateView';
 import type { HomeStackScreenProps } from '../../../navigation/types';
-import { colors, spacing } from '../../../theme';
+import { makeStyles, spacing, useTheme } from '../../../theme';
 import { getErrorMessage } from '../../../utils/getErrorMessage';
 import { uniqueById } from '../../../utils/uniqueById';
 import { useGetArticlesInfiniteQuery } from '../articlesApi';
@@ -15,6 +15,8 @@ import { ListFooter } from '../components/ListFooter';
 import type { Article } from '../types';
 
 export function ArticlesScreen({ navigation }: HomeStackScreenProps<'Articles'>) {
+  const { colors } = useTheme();
+  const styles = useStyles();
   const {
     data,
     error,
@@ -129,7 +131,7 @@ export function ArticlesScreen({ navigation }: HomeStackScreenProps<'Articles'>)
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   list: {
     backgroundColor: colors.background,
   },
@@ -142,4 +144,4 @@ const styles = StyleSheet.create({
     maxWidth: 720,
     alignSelf: 'center',
   },
-});
+}));

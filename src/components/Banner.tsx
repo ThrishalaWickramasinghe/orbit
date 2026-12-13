@@ -1,7 +1,7 @@
 import { Feather } from '@expo/vector-icons';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
-import { colors, radius, spacing, typography } from '../theme';
+import { makeStyles, radius, spacing, typography, useTheme } from '../theme';
 
 type Props = {
   type: 'error' | 'success';
@@ -10,6 +10,8 @@ type Props = {
 
 // A coloured message box, e.g. a login error or a "registered" confirmation.
 export function Banner({ type, message }: Props) {
+  const { colors } = useTheme();
+  const styles = useStyles();
   const color = type === 'error' ? colors.error : colors.success;
 
   return (
@@ -24,7 +26,7 @@ export function Banner({ type, message }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   container: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -38,4 +40,4 @@ const styles = StyleSheet.create({
     ...typography.body,
     flex: 1,
   },
-});
+}));

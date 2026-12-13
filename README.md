@@ -21,7 +21,8 @@ Users sign in, scroll through the latest spaceflight news, open an article's det
 - [x] Favourites: add/remove from the list and from Details, saved across app restarts
 - [x] **Infinite scroll:** pages load as you scroll, with a "loading more" indicator, pull-to-refresh and no duplicate articles
 - [x] Theme tokens, Feather icons, touch targets of at least 48 dp, readable width on tablets
-- [x] 33 Jest tests
+- [x] **Dark mode (bonus):** dark by default, with a switch on the Profile tab; the choice is saved and kept after a restart
+- [x] 37 Jest tests
 
 ## Screenshots
 
@@ -34,6 +35,15 @@ Users sign in, scroll through the latest spaceflight news, open an article's det
 |:---:|:---:|
 | <img src="docs/screenshots/favourites.jpg" alt="Favourites tab" width="230"> | <img src="docs/screenshots/infinite-scroll.jpg" alt="Loading more articles footer" width="230"> |
 | Saved articles, kept after restart | "Loading more articles…" while the next page loads |
+
+### Dark mode (bonus)
+
+The app opens in dark mode. You can switch to light mode on the Profile tab, and the choice is remembered.
+
+| Login (dark) | Home (dark) | Profile with the switch |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/dark-login.jpg" alt="Login screen in dark mode with the ORBIT logo" width="230"> | <img src="docs/screenshots/dark-home.jpg" alt="Home screen in dark mode" width="230"> | <img src="docs/screenshots/dark-profile.jpg" alt="Profile screen with the dark mode switch" width="230"> |
+| ORBIT logo, form on a card | Same cards, dark colours | Appearance → Dark mode switch |
 
 _Screenshots were taken from the app running at phone size (375 × 812) in a browser preview._
 
@@ -77,13 +87,14 @@ orbit/
 │   ├── config/api.ts           # API base URLs and page size
 │   ├── navigation/             # RootNavigator, AuthNavigator, MainTabs, HomeNavigator, typed params
 │   ├── store/                  # Redux store and typed hooks
-│   ├── theme/                  # colours, spacing, radius, typography (theme tokens)
+│   ├── theme/                  # light/dark palettes, spacing, radius, typography, useTheme/makeStyles
 │   ├── features/
 │   │   ├── auth/               # authApi, authSlice (login/logout/restore), Zod schemas, Login/Register
 │   │   ├── articles/           # articlesApi (RTK Query), ArticleCard, list + details screens
 │   │   ├── favourites/         # favouritesSlice, AsyncStorage save/load, FavouriteButton, Favourites screen
-│   │   └── profile/            # Profile screen with logout
-│   ├── components/             # shared UI: Button, TextField, Banner, LoadingView, StateView
+│   │   ├── settings/           # settingsSlice (light/dark), saved to AsyncStorage by a listener
+│   │   └── profile/            # Profile screen: user details, dark mode switch, logout
+│   ├── components/             # shared UI: Button, TextField, Banner, LoadingView, StateView, OrbitLogo
 │   ├── services/tokenStorage.ts  # SecureStore wrapper for the auth token
 │   └── utils/                  # pure helpers: getErrorMessage, formatDate, uniqueById
 └── docs/screenshots/
@@ -102,13 +113,15 @@ Screens (React components)
 Redux store
    ├── auth slice          → status, token, user      (token also saved in SecureStore)
    ├── favourites slice    → saved articles           (saved to AsyncStorage by a listener)
+   ├── settings slice      → theme mode, light/dark   (saved to AsyncStorage by a listener)
    ├── authApi  (RTK Query) → DummyJSON: login, register, current user
    └── articlesApi (RTK Query) → Spaceflight News: article pages, one article by id
    ▼
 Network / device storage
 ```
 
-- **Start-up:** `RootNavigator` dispatches `restoreSession` (reads the token from SecureStore and checks it with `/auth/me`) and `loadFavourites` (reads AsyncStorage). A loading screen shows until both finish.
+- **Start-up:** `RootNavigator` dispatches `restoreSession` (reads the token from SecureStore and checks it with `/auth/me`) and `loadFavourites` and `loadSettings` (read AsyncStorage). A loading screen shows until all three finish.
+- **Theme:** colours come from two palettes (light and dark) in `src/theme/colors.ts`. Components get them with `useTheme()` or `makeStyles()`, so nothing uses hard-coded colours and the whole app (headers and tab bar included) switches together. Dark is the default.
 - **Navigation:** signed out shows only the auth stack (Login, Register); signed in shows the tabs (Home, Favourites, Profile). Home is a stack: Articles → ArticleDetails, which receives only `{ id: number }`.
 - **Storage:** the token goes in SecureStore (encrypted Keychain/Keystore). Favourites aren't secret, so they go in AsyncStorage.
 
@@ -121,6 +134,7 @@ Network / device storage
 | RTK Query cache | Article pages and article details: loading/error flags, caching and paging come built in |
 | `auth` slice | Sign-in status, token and user. Login/logout/restore are thunks because they also read and write SecureStore |
 | `favourites` slice | Saved articles. A listener middleware writes them to AsyncStorage after every change, so the reducer stays pure |
+| `settings` slice | Theme mode (`dark` by default, or `light`). Saved to AsyncStorage the same way as favourites |
 
 **Why:** RTK Query reduces the code I need to write and handles loading and caching automatically. See [Key decisions](#key-decisions), decision 1.
 
@@ -145,6 +159,7 @@ npm test
 | `articles/articlesApi.test.ts` | Infinite scroll against a fake API: offsets 0/10/20, stops after the last page, refresh restarts from page 1 |
 | `favourites/favouritesSlice.test.ts` | Adding/removing favourites, newest first, only needed fields stored, loading saved favourites |
 | `favourites/favouritesPersistence.test.ts` | Favourites survive a "restart" (new store), removals are saved, broken saved data is ignored |
+| `settings/settingsSlice.test.ts` | Dark by default, switching theme, the choice survives a "restart", invalid saved values are ignored |
 | `utils/uniqueById.test.ts` | Duplicate removal at a page boundary, order kept |
 | `utils/getErrorMessage.test.ts` | API, network, string and Error messages turned into user-friendly text |
 | `utils/formatDate.test.ts` | Date format, time zone safety, invalid dates |

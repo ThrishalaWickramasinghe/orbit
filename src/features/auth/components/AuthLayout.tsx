@@ -1,9 +1,9 @@
-import { Feather } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
-import { colors, radius, spacing, typography } from '../../../theme';
+import { OrbitLogo } from '../../../components/OrbitLogo';
+import { makeStyles, radius, spacing, typography } from '../../../theme';
 
 type Props = {
   title: string;
@@ -13,9 +13,12 @@ type Props = {
   edges?: Edge[];
 };
 
-// Shared layout for the login and register forms: scrolls when the keyboard
-// is open, and stays a readable width on tablets.
+// Shared layout for the login and register forms: the ORBIT logo, a title,
+// and the form on a card. Scrolls when the keyboard is open, and stays a
+// readable width on tablets.
 export function AuthLayout({ title, subtitle, children, edges = ['bottom'] }: Props) {
+  const styles = useStyles();
+
   return (
     <SafeAreaView style={styles.safeArea} edges={edges}>
       <KeyboardAvoidingView
@@ -25,7 +28,7 @@ export function AuthLayout({ title, subtitle, children, edges = ['bottom'] }: Pr
         <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
           <View style={styles.content}>
             <View style={styles.logo}>
-              <Feather name="globe" size={32} color={colors.textOnPrimary} />
+              <OrbitLogo size={96} />
             </View>
             <Text style={styles.title} accessibilityRole="header">
               {title}
@@ -39,7 +42,7 @@ export function AuthLayout({ title, subtitle, children, edges = ['bottom'] }: Pr
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
@@ -58,14 +61,8 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   logo: {
-    width: 64,
-    height: 64,
-    borderRadius: radius.lg,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
     alignSelf: 'center',
-    marginBottom: spacing.lg,
+    marginBottom: spacing.xl,
   },
   title: {
     ...typography.title,
@@ -81,5 +78,10 @@ const styles = StyleSheet.create({
   form: {
     marginTop: spacing.xl,
     gap: spacing.lg,
+    padding: spacing.xl,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
-});
+}));

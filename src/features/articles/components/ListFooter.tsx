@@ -1,8 +1,8 @@
 import { Feather } from '@expo/vector-icons';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Text, View } from 'react-native';
 
 import { Button } from '../../../components/Button';
-import { colors, spacing, typography } from '../../../theme';
+import { makeStyles, spacing, typography, useTheme } from '../../../theme';
 
 type Props = {
   isLoadingMore: boolean;
@@ -14,6 +14,8 @@ type Props = {
 // Shown under the last article: a "loading more" spinner, an error with a
 // retry button if the next page failed, or a note that there's nothing more.
 export function ListFooter({ isLoadingMore, hasError, isEnd, onRetry }: Props) {
+  const { colors } = useTheme();
+  const styles = useStyles();
   if (isLoadingMore) {
     return (
       <View style={styles.row} accessibilityRole="progressbar" accessibilityLabel="Loading more articles">
@@ -44,7 +46,7 @@ export function ListFooter({ isLoadingMore, hasError, isEnd, onRetry }: Props) {
   return null;
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -64,4 +66,4 @@ const styles = StyleSheet.create({
     color: colors.error,
     textAlign: 'center',
   },
-});
+}));
