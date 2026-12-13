@@ -32,17 +32,14 @@ The app opens in dark mode (the default). The ORBIT planet logo on Login and Reg
 | Login | Create account | Home |
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/login.jpg" alt="Login screen with the ORBIT logo" width="230"> | <img src="docs/screenshots/register.jpg" alt="Create account screen with the ORBIT logo" width="230"> | <img src="docs/screenshots/home.jpg" alt="Home screen with article cards" width="230"> |
-| Validated login form (DummyJSON) | Register form with the same ORBIT logo | Article cards; "Hi, Emily" in the header; pink heart = saved |
 
 | Details | Favourites | Infinite scroll (twist) |
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/details.jpg" alt="Article details screen" width="230"> | <img src="docs/screenshots/favourites.jpg" alt="Favourites tab" width="230"> | <img src="docs/screenshots/infinite-scroll.jpg" alt="Loading more articles footer" width="230"> |
-| Loaded by id; the heart shows it's a favourite | Saved articles, kept after restart | "Loading more articles…" while the next page loads |
 
 | Profile |
 |:---:|
 | <img src="docs/screenshots/profile.jpg" alt="Profile screen with the dark mode switch" width="230"> |
-| User details, saved-article count, **Dark mode switch** and logout |
 
 _Screenshots were taken from the app running at phone size (375 × 812) in a browser preview._
 
