@@ -4,6 +4,7 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors, radius, spacing, typography } from '../../../theme';
 import { formatDate } from '../../../utils/formatDate';
+import { FavouriteButton } from '../../favourites/components/FavouriteButton';
 import type { Article } from '../types';
 
 type Props = {
@@ -11,7 +12,8 @@ type Props = {
   onPress: (id: number) => void;
 };
 
-// One article in the list: image, source + date, title and a short summary.
+// One article in the list: image, source + date, title and a short summary,
+// with a favourite (heart) button on the image.
 // memo() stops cards re-rendering when other items are added to the list.
 export const ArticleCard = memo(function ArticleCard({ article, onPress }: Props) {
   const [imageFailed, setImageFailed] = useState(false);
@@ -19,42 +21,50 @@ export const ArticleCard = memo(function ArticleCard({ article, onPress }: Props
   const date = formatDate(article.published_at);
 
   return (
-    <Pressable
-      onPress={() => onPress(article.id)}
-      accessibilityRole="button"
-      accessibilityLabel={`${article.title}, from ${article.news_site}`}
-      accessibilityHint="Opens the article details"
-      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
-    >
-      {showImage ? (
-        <Image
-          source={{ uri: article.image_url }}
-          style={styles.image}
-          resizeMode="cover"
-          onError={() => setImageFailed(true)}
-        />
-      ) : (
-        <View style={[styles.image, styles.imageFallback]}>
-          <Feather name="image" size={32} color={colors.textMuted} />
-        </View>
-      )}
+    <View style={styles.card}>
+      <Pressable
+        onPress={() => onPress(article.id)}
+        accessibilityRole="button"
+        accessibilityLabel={`${article.title}, from ${article.news_site}`}
+        accessibilityHint="Opens the article details"
+        style={({ pressed }) => pressed && styles.pressed}
+      >
+        {showImage ? (
+          <Image
+            source={{ uri: article.image_url }}
+            style={styles.image}
+            resizeMode="cover"
+            onError={() => setImageFailed(true)}
+          />
+        ) : (
+          <View style={[styles.image, styles.imageFallback]}>
+            <Feather name="image" size={32} color={colors.textMuted} />
+          </View>
+        )}
 
-      <View style={styles.body}>
-        <View style={styles.meta}>
-          <Feather name="radio" size={14} color={colors.primary} />
-          <Text style={styles.source} numberOfLines={1}>
-            {article.news_site}
+        <View style={styles.body}>
+          <View style={styles.meta}>
+            <Feather name="radio" size={14} color={colors.primary} />
+            <Text style={styles.source} numberOfLines={1}>
+              {article.news_site}
+            </Text>
+            {date ? <Text style={styles.date}>· {date}</Text> : null}
+          </View>
+          <Text style={styles.title} numberOfLines={2}>
+            {article.title}
           </Text>
-          {date ? <Text style={styles.date}>· {date}</Text> : null}
+          <Text style={styles.summary} numberOfLines={3}>
+            {article.summary}
+          </Text>
         </View>
-        <Text style={styles.title} numberOfLines={2}>
-          {article.title}
-        </Text>
-        <Text style={styles.summary} numberOfLines={3}>
-          {article.summary}
-        </Text>
+      </Pressable>
+
+      {/* A sibling of the card's Pressable (not inside it), so it is its own
+          button for screen readers and tapping it doesn't open the article. */}
+      <View style={styles.favourite}>
+        <FavouriteButton article={article} />
       </View>
-    </Pressable>
+    </View>
   );
 });
 
@@ -65,6 +75,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     overflow: 'hidden',
+  },
+  favourite: {
+    position: 'absolute',
+    top: spacing.sm,
+    right: spacing.sm,
   },
   pressed: {
     opacity: 0.85,
