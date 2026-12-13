@@ -12,7 +12,21 @@ This file records how AI tools were used while building ORBIT, as required by th
 |---|---|
 | Planning | Reading the assignment brief, picking the domain/twist from the index number, and planning the build order |
 | Project setup | Suggesting the Expo setup commands and libraries, and creating the folder structure, theme tokens, typed navigation params and README/AI_USAGE templates |
-| _add more rows as you go_ | |
+| Navigation | Writing the auth stack, bottom tabs, Home → Details stack and typed screen props |
+| Authentication | Writing the DummyJSON auth API, login/logout/restore thunks, Zod schemas, form components and SecureStore token storage |
+| Articles & twist | Writing the RTK Query infinite query, article cards, loading/error/empty states, infinite scroll footer, pull-to-refresh and duplicate removal |
+| Details & favourites | Writing the details screen, favourites slice, AsyncStorage persistence (listener middleware) and favourite button |
+| Testing | Writing the Jest tests, and fixing the Jest/TypeScript setup |
+| Documentation | Drafting the factual README sections (structure, architecture, twist, testing) |
+
+## Problems found while building
+
+These came up while the AI was writing and checking the code (it ran lint, type checks and the tests after each feature):
+
+- **TypeScript 6 didn't load Jest's types**, so tests failed the type check. Fixed by adding `"types": ["jest"]` to `tsconfig.json`.
+- **Jest couldn't read `immer`, Redux Toolkit and `react-redux`** (they ship modern ES modules). Fixed by adding them to `transformIgnorePatterns`.
+- **A test left a timer running after it finished.** Redux Toolkit batches updates with `requestAnimationFrame`, which React Native's Jest setup fakes with a timer. Fixed by using `autoBatch: { type: 'tick' }` in the test stores.
+- **The favourite heart was first placed inside the card's tap area**, which would merge the two buttons for screen readers. It was moved next to the card's Pressable instead.
 
 ## Cases where I corrected or changed the AI's output
 

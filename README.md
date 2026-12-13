@@ -12,15 +12,16 @@ Users sign in, scroll through the latest spaceflight news, open an article's det
 
 ## Features
 
-- [ ] Register and log in, with form validation (react-hook-form + Zod)
-- [ ] Auth token stored securely with `expo-secure-store` (Keychain / Keystore); logout clears it
-- [ ] Separate auth flow, bottom tabs (Home, Favourites, Profile) and a Home → Details stack, with typed route params
-- [ ] Article list as cards, with loading, error (with retry) and empty states
-- [ ] Details screen that loads the article by id and has a favourite toggle
-- [ ] Favourites saved across app restarts
-- [ ] **Infinite scroll:** pages load as you scroll, with a "loading more" indicator, pull-to-refresh and no duplicate articles
-- [ ] Theme tokens and Feather icons throughout
-- [ ] Jest tests
+- [x] Register and log in, with form validation (react-hook-form + Zod)
+- [x] Auth token stored securely with `expo-secure-store` (Keychain / Keystore); you stay signed in after a restart, and logout clears it
+- [x] The user's name in the Home header and on the Profile tab
+- [x] Separate auth flow, bottom tabs (Home, Favourites, Profile) and a Home → Details stack, with typed route params
+- [x] Article list as cards (image, source, date, title, summary), with loading, error (with retry) and empty states
+- [x] Details screen that loads the article by id and has a favourite toggle
+- [x] Favourites: add/remove from the list and from Details, saved across app restarts
+- [x] **Infinite scroll:** pages load as you scroll, with a "loading more" indicator, pull-to-refresh and no duplicate articles
+- [x] Theme tokens, Feather icons, touch targets of at least 48 dp, readable width on tablets
+- [x] 33 Jest tests
 
 ## Screenshots
 
@@ -43,7 +44,11 @@ npx expo start
 
 Scan the QR code with Expo Go. The phone and the computer must be on the same Wi-Fi network.
 
-**Demo login:** use any user from `https://dummyjson.com/users` (each user has a `username` and `password`).
+**Demo login:** username `emilys`, password `emilyspass` (DummyJSON's public test user). Any user from `https://dummyjson.com/users` also works.
+
+**Registration** calls DummyJSON's `POST /users/add`, which returns the new user but doesn't really save it. So after registering, the app goes back to Login with a success message, and you sign in with a DummyJSON test user.
+
+**Can't connect from your phone?** The phone and PC must be on the same Wi-Fi, and some networks (e.g. university Wi-Fi) block this. Use `npx expo start --tunnel` instead.
 
 ### Scripts
 
@@ -60,43 +65,83 @@ The code is grouped by feature, so everything for one feature (screens, state, A
 
 ```
 orbit/
-├── App.tsx                 # app entry: providers + navigation
+├── App.tsx                     # app entry: Redux Provider, safe area, navigation
+├── jest.setup.ts               # test setup (AsyncStorage mock)
 ├── src/
-│   ├── config/             # API base URLs and constants
-│   ├── navigation/         # navigators and typed route params
-│   ├── store/              # Redux store setup
-│   ├── theme/              # colours, spacing, typography (theme tokens)
+│   ├── config/api.ts           # API base URLs and page size
+│   ├── navigation/             # RootNavigator, AuthNavigator, MainTabs, HomeNavigator, typed params
+│   ├── store/                  # Redux store and typed hooks
+│   ├── theme/                  # colours, spacing, radius, typography (theme tokens)
 │   ├── features/
-│   │   ├── auth/           # login, register, auth slice, validation schemas
-│   │   ├── articles/       # list + details screens, news API (RTK Query)
-│   │   ├── favourites/     # favourites slice, persistence, favourites screen
-│   │   └── profile/        # profile screen, logout
-│   ├── components/         # shared UI (cards, buttons, loading/error/empty views)
-│   ├── hooks/              # shared hooks
-│   ├── services/           # secure token storage, AsyncStorage helpers
-│   └── utils/              # pure helpers (e.g. merging pages without duplicates)
+│   │   ├── auth/               # authApi, authSlice (login/logout/restore), Zod schemas, Login/Register
+│   │   ├── articles/           # articlesApi (RTK Query), ArticleCard, list + details screens
+│   │   ├── favourites/         # favouritesSlice, AsyncStorage save/load, FavouriteButton, Favourites screen
+│   │   └── profile/            # Profile screen with logout
+│   ├── components/             # shared UI: Button, TextField, Banner, LoadingView, StateView
+│   ├── services/tokenStorage.ts  # SecureStore wrapper for the auth token
+│   └── utils/                  # pure helpers: getErrorMessage, formatDate, uniqueById
 └── docs/screenshots/
 ```
 
+Tests sit next to the code they test (`*.test.ts`).
+
 ## Architecture
 
-_todo: describe how the layers connect._ For example: UI screens → hooks / RTK Query → API layer → network; Redux holds auth and favourites; SecureStore holds the token; AsyncStorage holds favourites.
+The app is split into layers, so API calls, state and UI stay separate:
+
+```
+Screens (React components)
+   │  read state with useAppSelector, call RTK Query hooks, dispatch actions
+   ▼
+Redux store
+   ├── auth slice          → status, token, user      (token also saved in SecureStore)
+   ├── favourites slice    → saved articles           (saved to AsyncStorage by a listener)
+   ├── authApi  (RTK Query) → DummyJSON: login, register, current user
+   └── articlesApi (RTK Query) → Spaceflight News: article pages, one article by id
+   ▼
+Network / device storage
+```
+
+- **Start-up:** `RootNavigator` dispatches `restoreSession` (reads the token from SecureStore and checks it with `/auth/me`) and `loadFavourites` (reads AsyncStorage). A loading screen shows until both finish.
+- **Navigation:** signed out shows only the auth stack (Login, Register); signed in shows the tabs (Home, Favourites, Profile). Home is a stack: Articles → ArticleDetails, which receives only `{ id: number }`.
+- **Storage:** the token goes in SecureStore (encrypted Keychain/Keystore). Favourites aren't secret, so they go in AsyncStorage.
 
 ## State management
 
-_todo: in your own words, say why you chose Redux Toolkit + RTK Query (or thunks), and what lives in Redux vs. what lives in the RTK Query cache._
+**Choice:** Redux Toolkit, with RTK Query for API calls and `createAsyncThunk` for the auth flow.
+
+| Where | What it holds |
+|---|---|
+| RTK Query cache | Article pages and article details: loading/error flags, caching and paging come built in |
+| `auth` slice | Sign-in status, token and user. Login/logout/restore are thunks because they also read and write SecureStore |
+| `favourites` slice | Saved articles. A listener middleware writes them to AsyncStorage after every change, so the reducer stays pure |
+
+_todo: add, in your own words, **why** you chose this over plain thunks or Redux-Saga._
 
 ## Infinite scroll (the twist)
 
-_todo: explain how it works:_ how pages are requested (`limit` / `offset`), when the next page loads (`onEndReached`), how pull-to-refresh resets the list, and how duplicates are removed (merging by article `id`).
+1. **Pages by offset.** `getArticles` is an RTK Query *infinite query*. Page 1 asks for `?limit=10&offset=0`, page 2 for `offset=10`, and so on. `getNextPageParam` returns the next offset, or `undefined` when the API's `next` link is `null`, so loading stops on the last page.
+2. **Loading more.** FlatList's `onEndReached` (with `onEndReachedThreshold={0.5}`, half a screen before the bottom) calls `fetchNextPage()`. It only does this when there is a next page, nothing is already loading, and the last page didn't fail, so a page is never requested twice.
+3. **Footer.** Shows "Loading more articles…" with a spinner, a "Try again" button if a page failed, or "You've reached the end".
+4. **Pull-to-refresh.** A `RefreshControl` calls `refetch()`. With `refetchCachedPages: false`, only the first page is reloaded, so the list starts again from the newest articles.
+5. **No duplicates.** Offset paging can repeat an article: if one is published while you scroll, everything shifts down a place and the next page starts with an article you've already seen. `uniqueById` drops any article whose `id` has already appeared, keeping the first copy and the order.
 
 ## Testing
-
-_todo: list the tests and what each one checks._
 
 ```bash
 npm test
 ```
+
+| Test file | What it checks |
+|---|---|
+| `auth/schemas.test.ts` | Login and register validation rules and their error messages |
+| `auth/authSlice.test.ts` | Auth reducer: restoring, login, "no saved session" and logout |
+| `articles/articlesApi.test.ts` | Infinite scroll against a fake API: offsets 0/10/20, stops after the last page, refresh restarts from page 1 |
+| `favourites/favouritesSlice.test.ts` | Adding/removing favourites, newest first, only needed fields stored, loading saved favourites |
+| `favourites/favouritesPersistence.test.ts` | Favourites survive a "restart" (new store), removals are saved, broken saved data is ignored |
+| `utils/uniqueById.test.ts` | Duplicate removal at a page boundary, order kept |
+| `utils/getErrorMessage.test.ts` | API, network, string and Error messages turned into user-friendly text |
+| `utils/formatDate.test.ts` | Date format, time zone safety, invalid dates |
 
 ## Key decisions
 
