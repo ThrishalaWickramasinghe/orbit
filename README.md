@@ -122,7 +122,7 @@ Network / device storage
 | `auth` slice | Sign-in status, token and user. Login/logout/restore are thunks because they also read and write SecureStore |
 | `favourites` slice | Saved articles. A listener middleware writes them to AsyncStorage after every change, so the reducer stays pure |
 
-_todo: add, in your own words, **why** you chose this over plain thunks or Redux-Saga._
+**Why:** RTK Query reduces the code I need to write and handles loading and caching automatically. See [Key decisions](#key-decisions), decision 1.
 
 ## Infinite scroll (the twist)
 
@@ -151,13 +151,17 @@ npm test
 
 ## Key decisions
 
-_todo: write at least three decisions **in your own words**._ Ideas:
+### 1. Redux Toolkit with RTK Query for API calls
 
-1. Why RTK Query instead of thunks
-2. Why a feature-based folder structure
-3. How infinite scroll avoids duplicate articles
-4. Why the token goes in SecureStore but favourites go in AsyncStorage
-5. Why Expo instead of the React Native CLI
+I chose RTK Query because it reduces the amount of code I need to write. It handles loading states and caching automatically, so I didn't have to write my own loading flags or store API results myself. For example, the article list and the details screen get their loading and error states directly from RTK Query.
+
+### 2. SecureStore for the token, AsyncStorage for favourites
+
+The auth token is secret, so I store it in SecureStore, which uses the phone's encrypted Keychain (iOS) or Keystore (Android). Favourites aren't sensitive, so plain AsyncStorage is enough for them.
+
+### 3. Removing duplicate articles in infinite scroll
+
+The list loads pages by offset (0, 10, 20, ...). When a new article is published while I'm scrolling, every article shifts down one place, so the next page can start with an article I've already seen. To fix this, `uniqueById` removes any article whose `id` is already in the list.
 
 ## AI usage
 
