@@ -11,6 +11,7 @@ import { useAppDispatch, useAppSelector } from '../../../store/hooks';
 import { colors, radius, spacing, typography } from '../../../theme';
 import { formatDate } from '../../../utils/formatDate';
 import { getErrorMessage } from '../../../utils/getErrorMessage';
+import { FavouriteButton } from '../../favourites/components/FavouriteButton';
 import { selectIsFavourite, toggleFavourite } from '../../favourites/favouritesSlice';
 import { useGetArticleByIdQuery } from '../articlesApi';
 
@@ -58,13 +59,18 @@ export function ArticleDetailsScreen({ route }: HomeStackScreenProps<'ArticleDet
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       {showImage ? (
-        <Image
-          source={{ uri: article.image_url }}
-          style={styles.image}
-          resizeMode="cover"
-          onError={() => setImageFailed(true)}
-          accessibilityIgnoresInvertColors
-        />
+        <View>
+          <Image
+            source={{ uri: article.image_url }}
+            style={styles.image}
+            resizeMode="cover"
+            onError={() => setImageFailed(true)}
+            accessibilityIgnoresInvertColors
+          />
+          <View style={styles.imageFavourite}>
+            <FavouriteButton article={article} />
+          </View>
+        </View>
       ) : null}
 
       <View style={styles.body}>
@@ -85,7 +91,7 @@ export function ArticleDetailsScreen({ route }: HomeStackScreenProps<'ArticleDet
 
         <View style={styles.actions}>
           <Button
-            title={isFavourite ? 'Saved to favourites' : 'Save to favourites'}
+            title={isFavourite ? 'Remove from favourites' : 'Save to favourites'}
             icon="heart"
             variant={isFavourite ? 'secondary' : 'primary'}
             onPress={() => dispatch(toggleFavourite(article))}
@@ -116,6 +122,11 @@ const styles = StyleSheet.create({
     width: '100%',
     aspectRatio: 16 / 9,
     backgroundColor: colors.border,
+  },
+  imageFavourite: {
+    position: 'absolute',
+    top: spacing.md,
+    right: spacing.md,
   },
   body: {
     padding: spacing.xl,
