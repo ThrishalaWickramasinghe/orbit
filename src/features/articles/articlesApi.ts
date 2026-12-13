@@ -15,6 +15,9 @@ export const articlesApi = createApi({
         // No `next` link means this was the last page, so stop.
         getNextPageParam: (lastPage, _allPages, lastOffset) =>
           lastPage.next ? lastOffset + PAGE_SIZE : undefined,
+        // Pull-to-refresh / Retry start again from the first page, instead of
+        // re-downloading every page the user had scrolled through.
+        refetchCachedPages: false,
       },
       query: ({ pageParam }) => ({
         url: '/articles/',
