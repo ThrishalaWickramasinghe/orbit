@@ -26,24 +26,25 @@ Users sign in, scroll through the latest spaceflight news, open an article's det
 
 ## Screenshots
 
+The app opens in dark mode (the default). All screenshots below are in dark mode, followed by a light vs. dark comparison.
+
 | Login | Home | Details |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/login.jpg" alt="Login screen" width="230"> | <img src="docs/screenshots/home.jpg" alt="Home screen with article cards" width="230"> | <img src="docs/screenshots/details.jpg" alt="Article details screen" width="230"> |
-| Validated login form (DummyJSON) | Article cards; "Hi, Emily" in the header; pink heart = saved | Loaded by id; heart shows it's a favourite |
+| <img src="docs/screenshots/login.jpg" alt="Login screen with the ORBIT logo" width="230"> | <img src="docs/screenshots/home.jpg" alt="Home screen with article cards" width="230"> | <img src="docs/screenshots/details.jpg" alt="Article details screen" width="230"> |
+| ORBIT logo; validated login form (DummyJSON) | Article cards; "Hi, Emily" in the header; pink heart = saved | Loaded by id; the heart shows it's a favourite |
 
-| Favourites | Infinite scroll (twist) |
-|:---:|:---:|
-| <img src="docs/screenshots/favourites.jpg" alt="Favourites tab" width="230"> | <img src="docs/screenshots/infinite-scroll.jpg" alt="Loading more articles footer" width="230"> |
-| Saved articles, kept after restart | "Loading more articles…" while the next page loads |
+| Favourites | Infinite scroll (twist) | Profile |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/favourites.jpg" alt="Favourites tab" width="230"> | <img src="docs/screenshots/infinite-scroll.jpg" alt="Loading more articles footer" width="230"> | <img src="docs/screenshots/profile.jpg" alt="Profile screen with the dark mode switch" width="230"> |
+| Saved articles, kept after restart | "Loading more articles…" while the next page loads | User details, saved-article count, **Dark mode switch** and logout |
 
 ### Dark mode (bonus)
 
-The app opens in dark mode. You can switch to light mode on the Profile tab, and the choice is remembered.
+Dark mode is the default. Turning the **Dark mode** switch off on the Profile tab changes the whole app to light mode, and the choice is remembered after a restart.
 
-| Login (dark) | Home (dark) | Profile with the switch |
+| Home (dark) | Home (light) | Profile (light, switch off) |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/dark-login.jpg" alt="Login screen in dark mode with the ORBIT logo" width="230"> | <img src="docs/screenshots/dark-home.jpg" alt="Home screen in dark mode" width="230"> | <img src="docs/screenshots/dark-profile.jpg" alt="Profile screen with the dark mode switch" width="230"> |
-| ORBIT logo, form on a card | Same cards, dark colours | Appearance → Dark mode switch |
+| <img src="docs/screenshots/home.jpg" alt="Home screen in dark mode" width="230"> | <img src="docs/screenshots/light-home.jpg" alt="Home screen in light mode" width="230"> | <img src="docs/screenshots/light-profile.jpg" alt="Profile screen in light mode with the switch off" width="230"> |
 
 _Screenshots were taken from the app running at phone size (375 × 812) in a browser preview._
 
